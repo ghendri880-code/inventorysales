@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard inventory dan penjualan ElectroMart">
+  <title>Dashboard | ElectroMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+    <span class="topbar-brand">⚡ ElectroMart</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-ikon" aria-hidden="true">⚡</span>
+        <div>ElectroMart<small>Inventory &amp; Sales</small></div>
+      </div>
+      <nav id="nav-utama" aria-label="Menu utama"></nav>
+      <p class="sidebar-foot">Inventory &amp; Sales.</p>
+    </aside>
+
+    <main id="konten" class="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="help" id="tanggal-hari-ini"></p>
+        </div>
+        <nav class="aksi-form" aria-label="Aksi cepat">
+          <a class="btn btn-utama" href="penjualan.html">🛒 Transaksi baru</a>
+          <a class="btn" href="produk.html?aksi=tambah">➕ Tambah produk</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="judul-statistik">
+        <h2 id="judul-statistik" class="sr-only">Statistik utama</h2>
+        <div class="kartu-grid">
+          <article class="kartu kartu-biru">
+            <h3>Total produk</h3>
+            <p class="angka" id="stat-produk">0</p>
+            <span class="ikon" aria-hidden="true">📦</span>
+          </article>
+          <article class="kartu kartu-cyan">
+            <h3>Nilai persediaan (harga beli)</h3>
+            <p class="angka" id="stat-nilai">Rp 0</p>
+            <span class="ikon" aria-hidden="true">💰</span>
+          </article>
+          <article class="kartu kartu-hijau">
+            <h3>Penjualan hari ini</h3>
+            <p class="angka" id="stat-hari">Rp 0</p>
+            <small id="stat-hari-sub">0 transaksi hari ini</small>
+            <span class="ikon" aria-hidden="true">🧾</span>
+          </article>
+          <article class="kartu kartu-oranye">
+            <h3>Pendapatan bulan ini</h3>
+            <p class="angka" id="stat-bulan">Rp 0</p>
+            <span class="ikon" aria-hidden="true">📈</span>
+          </article>
+        </div>
+      </section>
+
+      <div class="dua-kolom">
+        <section class="panel" aria-labelledby="judul-grafik">
+          <header class="panel-header">
+            <h2 id="judul-grafik">Penjualan 7 hari terakhir</h2>
+            <p class="help" id="grafik-total"></p>
+          </header>
+          <ol class="grafik" id="grafik"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="judul-stok">
+          <header class="panel-header">
+            <h2 id="judul-stok">⚠️ Stok perlu perhatian</h2>
+            <a class="btn btn-kecil" href="stok.html">Kelola</a>
+          </header>
+          <ul class="daftar" id="daftar-stok"></ul>
+        </section>
+      </div>
+
+      <div class="dua-kolom">
+        <section class="panel" aria-labelledby="judul-terbaru">
+          <header class="panel-header">
+            <h2 id="judul-terbaru">🧾 Transaksi terbaru</h2>
+            <a class="btn btn-kecil" href="riwayat.html">Lihat semua</a>
+          </header>
+          <ol class="daftar" id="daftar-transaksi"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="judul-data">
+          <header class="panel-header">
+            <h2 id="judul-data">🗂️ Pengelolaan data</h2>
+          </header>
+          <p class="help">Backup, pulihkan, atau reset data. Data tersimpan di browser ini.</p>
+          <div class="aksi-form" style="margin-top:12px">
+            <button class="btn btn-utama" id="btn-backup" type="button">⬇️ Backup JSON</button>
+            <button class="btn" id="btn-pilih-restore" type="button">⬆️ Restore</button>
+            <button class="btn btn-bahaya" id="btn-reset" type="button">♻️ Reset data contoh</button>
+          </div>
+          <input type="file" id="file-restore" accept="application/json,.json" hidden>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer"><p>© ElectroMart · Inventory &amp; Sales</p></footer>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <!-- jQuery di fitur grafik (grafik.js) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/grafik.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

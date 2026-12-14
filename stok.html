@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manajemen stok ElectroMart">
+  <title>Manajemen Stok | ElectroMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+    <span class="topbar-brand">⚡ ElectroMart</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-ikon" aria-hidden="true">⚡</span>
+        <div>ElectroMart<small>Inventory &amp; Sales</small></div>
+      </div>
+      <nav id="nav-utama" aria-label="Menu utama"></nav>
+      <p class="sidebar-foot">Inventory &amp; Sales.</p>
+    </aside>
+
+    <main id="konten" class="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>Manajemen stok</h1>
+          <p class="help">Catat barang masuk, lakukan stock opname, dan pantau stok menipis.</p>
+        </div>
+        <a class="btn" href="produk.html">📦 Data produk</a>
+      </header>
+
+      <div class="dua-kolom">
+        <section class="panel" aria-labelledby="judul-form-stok">
+          <header class="panel-header">
+            <h2 id="judul-form-stok">Catat stok</h2>
+          </header>
+
+          <form id="form-stok" class="form" novalidate>
+            <fieldset>
+              <legend>Detail Produk</legend>
+              <div class="form-grid">
+                <div class="field field-penuh">
+                  <label for="s-produk">Produk <span class="wajib" aria-hidden="true">*</span></label>
+                  <select id="s-produk" name="produkId" required></select>
+                </div>
+                <div class="field">
+                  <label for="s-jenis">Jenis transaksi <span class="wajib" aria-hidden="true">*</span></label>
+                  <select id="s-jenis" name="jenis" required>
+                    <option value="masuk">Stok masuk (restok / pembelian)</option>
+                    <option value="penyesuaian">Stock opname (set stok fisik)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="s-qty" id="lbl-qty">Jumlah barang masuk <span class="wajib" aria-hidden="true">*</span></label>
+                  <input id="s-qty" name="qty" type="number" required min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="field field-penuh">
+                  <label for="s-ket">Keterangan</label>
+                  <input id="s-ket" name="keterangan" type="text" maxlength="80" placeholder="Contoh: restok dari distributor">
+                </div>
+              </div>
+            </fieldset>
+
+            <output id="preview-stok" class="help" for="s-produk s-jenis s-qty" aria-live="polite"></output>
+
+            <p class="ringkasan-error" data-ringkasan-error role="alert" hidden></p>
+            <p><button type="submit" class="btn btn-utama btn-blok">💾 Simpan</button></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="judul-info">
+          <header class="panel-header">
+            <h2 id="judul-info">Info produk</h2>
+          </header>
+          <div id="info-produk"></div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="judul-ringkasan">
+        <header class="panel-header">
+          <h2 id="judul-ringkasan">Ringkasan stok</h2>
+        </header>
+        <form id="form-filter-stok" class="filter" role="search">
+          <div class="field">
+            <label for="cari-stok">Cari produk</label>
+            <input id="cari-stok" type="search" placeholder="Kode atau nama produk" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter-menipis" class="help" style="display:flex;align-items:center;gap:8px;min-height:44px">
+              <input id="filter-menipis" type="checkbox" style="width:auto;min-height:auto"> Hanya stok menipis
+            </label>
+          </div>
+        </form>
+        <div class="table-scroll" tabindex="0">
+          <table class="tabel-responsif">
+            <caption class="sr-only">Stok seluruh produk beserta level dan status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Produk</th>
+                <th scope="col" class="angka-kolom">Stok</th>
+                <th scope="col" class="angka-kolom">Minimum</th>
+                <th scope="col">Level</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-stok"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-log">
+        <header class="panel-header">
+          <h2 id="judul-log">Riwayat stok</h2>
+          <div>
+            <label for="filter-jenis" class="help">Jenis</label>
+            <select id="filter-jenis">
+              <option value="">Semua jenis</option>
+              <option value="masuk">Masuk</option>
+              <option value="keluar">Keluar</option>
+              <option value="penyesuaian">Penyesuaian</option>
+            </select>
+          </div>
+        </header>
+        <div class="table-scroll" tabindex="0">
+          <table class="tabel-responsif">
+            <caption class="sr-only">Log seluruh perubahan stok, terbaru di atas</caption>
+            <thead>
+              <tr>
+                <th scope="col">Waktu</th>
+                <th scope="col">Produk</th>
+                <th scope="col">Jenis</th>
+                <th scope="col" class="angka-kolom">Perubahan</th>
+                <th scope="col" class="angka-kolom">Stok sesudah</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-riwayat"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer"><p>© ElectroMart · Studi kasus Inventory &amp; Sales</p></footer>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/stok.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riwayat transaksi penjualan ElectroMart">
+  <title>Riwayat Transaksi | ElectroMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+    <span class="topbar-brand">⚡ ElectroMart</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-ikon" aria-hidden="true">⚡</span>
+        <div>ElectroMart<small>Inventory &amp; Sales</small></div>
+      </div>
+      <nav id="nav-utama" aria-label="Menu utama"></nav>
+      <p class="sidebar-foot">Inventory &amp; Sales.</p>
+    </aside>
+
+    <main id="konten" class="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>Riwayat transaksi</h1>
+          <p class="help">Telusuri penjualan, lihat detail, cetak ulang struk, atau batalkan transaksi.</p>
+        </div>
+        <div class="aksi-form">
+          <button type="button" class="btn btn-sukses" id="btn-export">⬇️ Export CSV</button>
+          <a class="btn btn-utama" href="penjualan.html">🛒 Kasir</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="judul-ringkasan">
+        <h2 id="judul-ringkasan" class="sr-only">Ringkasan transaksi</h2>
+        <div class="kartu-grid">
+          <article class="kartu kartu-biru">
+            <h3>Transaksi selesai</h3>
+            <p class="angka" id="sum-jumlah">0</p>
+            <span class="ikon" aria-hidden="true">🧾</span>
+          </article>
+          <article class="kartu kartu-hijau">
+            <h3>Total pendapatan</h3>
+            <p class="angka" id="sum-pendapatan">Rp 0</p>
+            <span class="ikon" aria-hidden="true">💰</span>
+          </article>
+          <article class="kartu kartu-cyan">
+            <h3>Item terjual</h3>
+            <p class="angka" id="sum-item">0</p>
+            <span class="ikon" aria-hidden="true">📦</span>
+          </article>
+          <article class="kartu kartu-oranye">
+            <h3>Dibatalkan</h3>
+            <p class="angka" id="sum-batal">0</p>
+            <span class="ikon" aria-hidden="true">↩️</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-daftar">
+        <header class="panel-header">
+          <h2 id="judul-daftar">Daftar transaksi</h2>
+        </header>
+
+        <form id="form-filter" class="filter" role="search" novalidate>
+          <div class="field">
+            <label for="cari">No. invoice / pelanggan</label>
+            <input id="cari" name="cari" type="search" maxlength="60" autocomplete="off" placeholder="Contoh: INV-0003">
+          </div>
+          <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status">
+              <option value="">Semua status</option>
+              <option value="selesai">Selesai</option>
+              <option value="batal">Dibatalkan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-metode">Metode bayar</label>
+            <select id="filter-metode" name="metode">
+              <option value="">Semua metode</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tgl-dari">Dari tanggal</label>
+            <input id="tgl-dari" name="dari" type="date">
+          </div>
+          <div class="field">
+            <label for="tgl-sampai">Sampai tanggal</label>
+            <input id="tgl-sampai" name="sampai" type="date" data-cek="tanggalAkhirValid">
+          </div>
+          <div class="aksi-form">
+            <button type="button" class="btn btn-ghost" id="btn-reset-filter">Reset filter</button>
+          </div>
+        </form>
+
+        <div class="table-scroll" tabindex="0">
+          <table class="tabel-responsif">
+            <caption class="sr-only">Daftar transaksi sesuai filter, terbaru di atas</caption>
+            <thead>
+              <tr>
+                <th scope="col">No. invoice</th>
+                <th scope="col">Waktu</th>
+                <th scope="col">Pelanggan</th>
+                <th scope="col" class="angka-kolom">Item</th>
+                <th scope="col" class="angka-kolom">Total</th>
+                <th scope="col">Metode</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-trx"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialog detail transaksi -->
+  <dialog id="dialog-detail" aria-labelledby="judul-detail">
+    <header class="dialog-header">
+      <h2 id="judul-detail">Detail transaksi</h2>
+      <button type="button" class="tombol-tutup" data-tutup aria-label="Tutup dialog">×</button>
+    </header>
+
+    <div class="dialog-isi">
+      <dl class="info-dl" id="detail-info"></dl>
+
+      <div class="table-scroll" style="margin-top:14px">
+        <table>
+          <caption class="sr-only">Item dalam transaksi</caption>
+          <thead>
+            <tr>
+              <th scope="col">Produk</th>
+              <th scope="col" class="angka-kolom">Qty</th>
+              <th scope="col" class="angka-kolom">Harga</th>
+              <th scope="col" class="angka-kolom">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="detail-items"></tbody>
+        </table>
+      </div>
+
+      <dl class="ringkasan-bayar" id="detail-total"></dl>
+    </div>
+
+    <footer class="dialog-footer">
+      <button type="button" class="btn btn-bahaya" id="btn-batal-trx">↩️ Batalkan transaksi</button>
+      <button type="button" class="btn" id="btn-cetak">🖨️ Cetak struk</button>
+      <button type="button" class="btn btn-utama" data-tutup>Tutup</button>
+    </footer>
+  </dialog>
+
+  <footer class="site-footer"><p>© ElectroMart · Studi kasus Inventory &amp; Sales</p></footer>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/riwayat.js"></script>
+</body>
+</html>

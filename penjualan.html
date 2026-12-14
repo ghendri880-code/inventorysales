@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kasir penjualan ElectroMart">
+  <title>Penjualan (Kasir) | ElectroMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+    <span class="topbar-brand">⚡ ElectroMart</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-ikon" aria-hidden="true">⚡</span>
+        <div>ElectroMart<small>Inventory &amp; Sales</small></div>
+      </div>
+      <nav id="nav-utama" aria-label="Menu utama"></nav>
+      <p class="sidebar-foot">Inventory &amp; Sales.</p>
+    </aside>
+
+    <main id="konten" class="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>Penjualan (kasir)</h1>
+          <p class="help">Pilih produk ke keranjang, atur pembayaran, lalu simpan transaksi.</p>
+        </div>
+        <a class="btn" href="riwayat.html">🧾 Lihat riwayat</a>
+      </header>
+
+      <div class="kasir">
+        <section class="panel" aria-labelledby="judul-katalog">
+          <header class="panel-header">
+            <h2 id="judul-katalog">Katalog produk</h2>
+          </header>
+
+          <form id="form-cari-produk" class="filter" role="search">
+            <div class="field">
+              <label for="cari-produk">Cari produk</label>
+              <input id="cari-produk" type="search" placeholder="Nama, kode, atau merek" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="filter-kat">Kategori</label>
+              <select id="filter-kat">
+                <option value="">Semua kategori</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="katalog" id="katalog" aria-live="polite"></div>
+        </section>
+
+        <section class="panel keranjang-panel" aria-labelledby="judul-keranjang">
+          <header class="panel-header">
+            <h2 id="judul-keranjang">Keranjang</h2>
+            <button type="button" class="btn btn-kecil btn-ghost" id="btn-kosongkan">Kosongkan</button>
+          </header>
+
+          <ul class="keranjang" id="keranjang" aria-label="Item di keranjang"></ul>
+
+          <form id="form-bayar" class="form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="pelanggan">Nama pelanggan</label>
+                <input id="pelanggan" name="pelanggan" type="text" maxlength="40" placeholder="Umum" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="metode">Metode bayar <span class="wajib" aria-hidden="true">*</span></label>
+                <select id="metode" name="metode" required></select>
+              </div>
+              <div class="field">
+                <label for="diskon">Diskon (Rp)</label>
+                <input id="diskon" name="diskon" type="number" min="0" step="1" value="0" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="bayar">Uang diterima (Rp) <span class="wajib" aria-hidden="true">*</span></label>
+                <input id="bayar" name="bayar" type="number" min="0" step="1" value="0" required inputmode="numeric" data-format="rupiah">
+                <div class="uang-cepat" id="uang-cepat" role="group" aria-label="Nominal cepat"></div>
+              </div>
+            </div>
+
+            <dl class="ringkasan-bayar">
+              <div><dt>Subtotal</dt><dd><output id="sum-sub">Rp 0</output></dd></div>
+              <div><dt>Diskon</dt><dd><output id="sum-diskon">Rp 0</output></dd></div>
+              <div class="total"><dt>Total</dt><dd><output id="sum-total">Rp 0</output></dd></div>
+              <div><dt>Kembalian</dt><dd><output id="sum-kembali">Rp 0</output></dd></div>
+            </dl>
+
+            <p class="ringkasan-error" data-ringkasan-error role="alert" hidden></p>
+            <button type="submit" class="btn btn-sukses btn-blok" id="btn-proses" disabled>✅ Proses transaksi</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dialog transaksi berhasil -->
+  <dialog id="dialog-sukses" aria-labelledby="judul-sukses">
+    <div class="dialog-isi" style="text-align:center">
+      <p style="font-size:2.6rem" aria-hidden="true">✅</p>
+      <h2 id="judul-sukses" style="font-size:1.2rem">Transaksi berhasil</h2>
+      <p class="help">Nomor invoice</p>
+      <p class="mono" id="sukses-no" style="font-size:1.15rem;font-weight:700"></p>
+      <dl class="ringkasan-bayar" style="text-align:left">
+        <div><dt>Total</dt><dd id="sukses-total"></dd></div>
+        <div><dt>Kembalian</dt><dd id="sukses-kembali"></dd></div>
+      </dl>
+    </div>
+    <footer class="dialog-footer">
+      <button type="button" class="btn" id="btn-cetak-trx">🖨️ Cetak struk</button>
+      <a class="btn btn-ghost" href="riwayat.html">🧾 Riwayat</a>
+      <button type="button" class="btn btn-utama" data-tutup>🛒 Transaksi baru</button>
+    </footer>
+  </dialog>
+
+  <footer class="site-footer"><p>© ElectroMart · Studi kasus Inventory &amp; Sales</p></footer>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/penjualan.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Data produk elektronik ElectroMart">
+  <title>Data Produk | ElectroMart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false">☰ Menu</button>
+    <span class="topbar-brand">⚡ ElectroMart</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <span class="brand-ikon" aria-hidden="true">⚡</span>
+        <div>ElectroMart<small>Inventory &amp; Sales</small></div>
+      </div>
+      <nav id="nav-utama" aria-label="Menu utama"></nav>
+      <p class="sidebar-foot">Inventory &amp; Sales.</p>
+    </aside>
+
+    <main id="konten" class="content" tabindex="-1">
+      <header class="page-header">
+        <div>
+          <h1>Data produk</h1>
+          <p class="help">Kelola master data barang elektronik.</p>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="judul-tabel">
+        <header class="panel-header">
+          <h2 id="judul-tabel">Daftar produk</h2>
+          <p class="help" id="ringkasan-produk" aria-live="polite"></p>
+        </header>
+
+        <form id="form-filter" class="filter" role="search">
+          <div class="field">
+            <label for="cari">Cari produk</label>
+            <input id="cari" type="search" placeholder="Kode, nama, atau merek" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="filter-kategori">Kategori</label>
+            <select id="filter-kategori">
+              <option value="">Semua kategori</option>
+            </select>
+          </div>
+          <div class="aksi-form">
+            <button class="btn btn-utama" id="btn-tambah" type="button">➕ Tambah produk</button>
+            <button class="btn" id="btn-export" type="button">⬇️ Export CSV</button>
+          </div>
+        </form>
+
+        <div class="table-scroll" tabindex="0">
+          <table class="tabel-responsif">
+            <caption class="sr-only">Daftar produk beserta harga, margin, stok, dan status</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kode</th>
+                <th scope="col">Nama produk</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Merek</th>
+                <th scope="col" class="angka-kolom">Harga beli</th>
+                <th scope="col" class="angka-kolom">Harga jual</th>
+                <th scope="col" class="angka-kolom">Margin</th>
+                <th scope="col" class="angka-kolom">Stok</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-produk"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialog tambah / ubah produk -->
+  <dialog id="dialog-produk" aria-labelledby="judul-dialog">
+    <form id="form-produk" class="form" novalidate>
+      <header class="dialog-header">
+        <h2 id="judul-dialog">Tambah produk baru</h2>
+        <button type="button" class="tombol-tutup" data-tutup aria-label="Tutup dialog">×</button>
+      </header>
+
+      <div class="dialog-isi">
+        <fieldset>
+          <legend>Identitas produk</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-kode">Kode produk (SKU) <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-kode" name="kode" type="text" required minlength="3" maxlength="12"
+                     pattern="[A-Za-z0-9-]+" data-pesan-pola="Gunakan huruf, angka, atau tanda hubung (-)."
+                     data-cek="kodeUnik" placeholder="ELC-012" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="f-kategori">Kategori <span class="wajib" aria-hidden="true">*</span></label>
+              <select id="f-kategori" name="kategori" required>
+                <option value="">Pilih kategori</option>
+              </select>
+            </div>
+            <div class="field field-penuh">
+              <label for="f-nama">Nama produk <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-nama" name="nama" type="text" required minlength="3" maxlength="80"
+                     placeholder="Contoh: Samsung Galaxy A15 128GB">
+            </div>
+            <div class="field">
+              <label for="f-merek">Merek</label>
+              <input id="f-merek" name="merek" type="text" maxlength="40" placeholder="Contoh: Samsung">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Harga</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-beli">Harga beli (Rp) <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-beli" name="hargaBeli" type="number" required min="0" step="1" data-format="rupiah">
+            </div>
+            <div class="field">
+              <label for="f-jual">Harga jual (Rp) <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-jual" name="hargaJual" type="number" required min="0" step="1"
+                     data-format="rupiah" data-cek="jualTidakKurangDariBeli">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Persediaan</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-stok">Stok awal <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-stok" name="stok" type="number" required min="0" step="1">
+              <p class="bantuan">Hanya untuk produk baru. Perubahan stok dilakukan di menu Manajemen stok.</p>
+            </div>
+            <div class="field">
+              <label for="f-stokmin">Stok minimum (alarm) <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="f-stokmin" name="stokMin" type="number" required min="0" step="1">
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="ringkasan-error" data-ringkasan-error role="alert" hidden></p>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn btn-ghost" data-tutup>Batal</button>
+        <button type="submit" class="btn btn-utama">💾 Simpan</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <footer class="site-footer"><p>© ElectroMart · Studi kasus Inventory &amp; Sales</p></footer>
+  <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/produk.js"></script>
+</body>
+</html>
